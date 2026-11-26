@@ -1,0 +1,72 @@
+/* Perbaikan kartu produk: harga tidak pecah/bertumpuk dengan nama */
+.product-meta > div {
+  min-width: 0;
+  flex: 1;
+}
+.product-meta > p {
+  white-space: nowrap;
+  flex-shrink: 0;
+  font-size: 15px;
+  line-height: 1.3;
+  padding-top: 2px;
+}
+.product-meta h3 {
+  overflow-wrap: break-word;
+  line-height: 1.05;
+}
+.collection-cards .product-meta {
+  display: block;
+}
+.collection-cards .product-meta h3 {
+  font-size: clamp(19px, 1.8vw, 24px);
+}
+.collection-cards .product-meta > p {
+  margin-top: 6px;
+}
+@media (max-width: 950px) {
+  .product-meta {
+    display: block;
+  }
+  .product-meta > p {
+    margin-top: 6px;
+  }
+  .product-meta h3 {
+    font-size: clamp(20px, 3.4vw, 25px);
+  }
+}
+
+.back-button {
+  display: flex;
+  width: max-content;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+  border: 0;
+  border-bottom: 1px solid currentColor;
+  background: transparent;
+  padding: 0 0 4px;
+  font: inherit;
+}
+.page .back-button {
+  margin-top: -32px;
+  margin-bottom: 28px;
+}
+.detail-grid > .back-button {
+  grid-column: 1 / -1;
+  margin-top: 30px;
+  margin-bottom: 0;
+}
+.about-title > .back-button {
+  margin-top: 25px;
+}
+@media (max-width: 640px) {
+  .page .back-button {
+    margin-top: -20px;
+  }
+  .detail-grid > .back-button {
+    margin-top: 60px;
+  }
+  .about-title > .back-button {
+    margin-top: 50px;
+  }
+}

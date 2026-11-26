@@ -1,0 +1,51 @@
+:root {
+  --espresso: #302722;
+  --ivory: #f1e8db;
+  --olive: #77765b;
+  --sand: #c9b9a5;
+  --terra: #a95438;
+  --display: "Cormorant Garamond", Georgia, serif;
+  --sans: "Instrument Sans", system-ui, sans-serif;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  background: var(--ivory);
+  color: var(--espresso);
+  font: 16px/1.6 var(--sans);
+}
+button,
+input,
+select {
+  font: inherit;
+}
+button,
+a {
+  color: inherit;
+}
+button {
+  cursor: pointer;
+}
+a {
+  text-decoration: none;
+}
+img {
+  display: block;
+  max-width: 100%;
+  object-fit: cover;
+}
+.display {
+  font-family: var(--display);
+  font-weight: 500;
+  line-height: 0.98;
+  letter-spacing: -0.01em;
+}
+.wrap {
+  width: min(100% - 48px, 1320px);
+  margin-inline: auto;
+}

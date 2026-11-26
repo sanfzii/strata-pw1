@@ -1,0 +1,142 @@
+.dialog {
+  border: 0;
+  background: var(--espresso);
+  color: var(--ivory);
+  padding: 20px;
+  max-width: min(1100px, 94vw);
+  width: 100%;
+  max-height: 94vh;
+}
+.dialog::backdrop {
+  background: #302722e8;
+}
+.dialog-top,
+.dialog-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+.dialog-photo {
+  width: 100%;
+  aspect-ratio: 3/2;
+  max-height: 70vh;
+}
+.dialog button {
+  background: transparent;
+  color: inherit;
+  border: 0;
+  padding: 10px;
+}
+.dialog-bottom {
+  margin-top: 15px;
+  align-items: flex-start;
+}
+.dialog-bottom h2 {
+  font-size: 30px;
+  margin: 0;
+}
+.dialog-bottom p {
+  color: var(--sand);
+  margin: 5px 0;
+}
+.about-title {
+  padding-block: 55px;
+}
+.about-title h1 {
+  max-width: 950px;
+  font-size: clamp(3.5rem, 8vw, 7.5rem);
+}
+.about-block {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 55px;
+  align-items: center;
+  padding-block: 65px;
+}
+.about-block.reverse > *:first-child {
+  order: 2;
+}
+.about-image {
+  aspect-ratio: 4/3;
+}
+.about-block h2 {
+  font-size: clamp(2.6rem, 4vw, 4rem);
+  margin: 0;
+}
+.about-block p {
+  max-width: 520px;
+  color: #625951;
+}
+.about-block.dark p {
+  color: var(--sand);
+}
+.contact-copy {
+  max-width: 600px;
+  font-size: 18px;
+  color: #625951;
+}
+.search-dialog {
+  position: fixed;
+  inset: 0 0 auto;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  border: 0;
+  background: var(--espresso);
+  color: var(--ivory);
+  padding: 42px;
+}
+.search-dialog::backdrop {
+  background: #302722cc;
+}
+.search-form {
+  max-width: 760px;
+  margin: auto;
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  border-bottom: 1px solid #f1e8db66;
+  padding-bottom: 12px;
+}
+.search-form > span[aria-hidden="true"] {
+  flex: none;
+  font-size: 32px;
+  line-height: 1;
+}
+.search-form .icon-button {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  font-size: 26px;
+}
+.search-form input {
+  flex: 1;
+  background: transparent;
+  border: 0;
+  color: var(--ivory);
+  font-size: 22px;
+  outline: 0;
+}
+.search-form input::placeholder {
+  color: var(--sand);
+}
+.photo-fallback {
+  display: flex;
+  align-items: end;
+  padding: 12px;
+  color: #f1e8dbb8;
+  font-size: 12px;
+  overflow: hidden;
+  background: linear-gradient(155deg, var(--tone, #4a3a30), var(--espresso));
+}
+.no-scroll {
+  overflow: hidden;
+}
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}

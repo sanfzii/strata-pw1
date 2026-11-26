@@ -1,0 +1,11 @@
+import { products } from "../data/storefront.js";
+import { cart, cartCount, cartTotal, checkoutLink } from "../services/cart.js";
+import { escapeHTML, money } from "../utils/format.js";
+import { waButton } from "../services/whatsapp.js";
+import { photo } from "../components/media.js";
+
+export function cartPage() {
+  if (!cart.length)
+    return `<section class="page"><div class="wrap"><h1 class="display">Keranjang</h1><p class="page-intro">Keranjangmu masih kosong.</p><div class="cart-empty-actions"><a class="button" href="#/shop">Jelajahi produk</a>${waButton("Tanya melalui WhatsApp", null, true)}</div></div></section>`;
+  return `<section class="page"><div class="wrap"><h1 class="display">Keranjang</h1><p class="page-intro">Periksa pilihanmu sebelum mengirim daftar produk melalui WhatsApp.</p><div class="cart-layout"><div class="cart-items">${cart.map((item, i) => `<article class="cart-item"><a href="#/product/${item.slug}" class="cart-image">${photo(item.image, item.name, i)}</a><div class="cart-item-info"><p class="product-category">${products.find((p) => p.slug === item.slug)?.category || "Product"}</p><h2 class="display"><a href="#/product/${item.slug}">${item.name}</a></h2><p>Warna ${item.color} · Ukuran ${item.size}</p><div class="quantity-controls"><button aria-label="Kurangi jumlah ${item.name}" data-action="cart-decrease" data-cart-id="${escapeHTML(item.id)}">−</button><span aria-live="polite">${item.quantity}</span><button aria-label="Tambah jumlah ${item.name}" data-action="cart-increase" data-cart-id="${escapeHTML(item.id)}">+</button><button class="remove-item" data-action="cart-remove" data-cart-id="${escapeHTML(item.id)}">Hapus</button></div></div><p class="cart-line-total">${money(item.price * item.quantity)}</p></article>`).join("")}</div><aside class="cart-summary"><h2 class="display">Ringkasan</h2><p><span>${cartCount()} item</span><span>${money(cartTotal())}</span></p><p class="cart-summary-note">Total ini belum termasuk ongkir. Ketersediaan dan total akhir akan dikonfirmasi melalui WhatsApp.</p><a class="button" href="${checkoutLink()}" target="_blank" rel="noopener noreferrer">Lanjutkan melalui WhatsApp</a><a class="text-link" href="#/shop">Lanjut belanja</a></aside></div></div></section>`;
+}
